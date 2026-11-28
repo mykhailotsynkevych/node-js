@@ -2,6 +2,7 @@
 import express from 'express';
 import cors from 'cors';
 import 'dotenv/config';
+import { errors } from 'celebrate';
 //L2 MongoDB and models
 import { connectMongoDB } from './db/connectMongoDB.js';
 import { logger } from './middleware/logger.js';
@@ -45,6 +46,9 @@ app.get('/test-error', (req, res) => {
 
 // Middleware 404 (після всіх маршрутів)
 app.use(notFoundHandler);
+
+// обробка помилок від celebrate (валідація)
+app.use(errors());
 
 // Middleware для обробки помилок (останнє)
 app.use(errorHandler);
