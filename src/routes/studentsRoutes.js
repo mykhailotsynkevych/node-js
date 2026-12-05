@@ -8,6 +8,7 @@ import {
   updateStudent,
 } from '../controllers/studentsController.js';
 import {
+  getStudentsSchema,
   createStudentSchema,
   studentIdParamSchema,
   updateStudentSchema,
@@ -15,7 +16,7 @@ import {
 
 const router = Router();
 
-router.get('/students', getStudents);
+router.get('/students', celebrate(getStudentsSchema), getStudents);
 router.get(
   '/students/:studentId',
   celebrate(studentIdParamSchema),
