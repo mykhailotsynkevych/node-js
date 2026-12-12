@@ -8,7 +8,8 @@ export const getStudents = async (req, res) => {
     perPage = 10,
     gender,
     minAvgMark,
-    search, // Отримуємо значення параметрів сортування
+    search,
+    // Отримуємо значення параметрів сортування
     // дефолтне сортування по _id
     sortBy = '_id',
     sortOrder = 'asc',
