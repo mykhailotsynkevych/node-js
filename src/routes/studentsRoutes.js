@@ -14,12 +14,8 @@ import {
   updateStudentSchema,
 } from '../validations/studentsValidation.js';
 
-import { registerUser } from '../controllers/authController.js';
-import { registerUserSchema } from '../validations/authValidation.js';
-
 const router = Router();
 
-//Students routes
 
 router.get('/students', celebrate(getStudentsSchema), getStudents);
 router.get(
@@ -42,9 +38,5 @@ router.patch(
   celebrate(updateStudentSchema),
   updateStudent,
 );
-
-//Auth routes
-
-router.post('/auth/register', celebrate(registerUserSchema), registerUser);
 
 export default router;
