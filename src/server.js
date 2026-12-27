@@ -9,8 +9,10 @@ import { logger } from './middleware/logger.js';
 import { notFoundHandler } from './middleware/notFoundHandler.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
-import studentsRoutes from './routes/studentsRoutes.js';
 import notesRoutes from './routes/notesRoutes.js';
+import studentsRoutes from './routes/studentsRoutes.js';
+//L4 Auth
+import authRoutes from './routes/authRoutes.js';
 
 //Logger першим → логуються всі вхідні запити.
 // JSON і CORS далі → кожен запит обробляється перед передачею в маршрути.
@@ -30,11 +32,14 @@ app.get('/', (req, res) => {
   res.status(200).json({ message: 'Welcome to the API' });
 });
 
-// L2 MongoDB - create basic routes for students as an example
-app.use(studentsRoutes);// підключаємо групу маршрутів студента
-
 //L1 exress.js - create basic routes for notes as an example
 app.use(notesRoutes); // підключаємо групу маршрутів нотаток
+
+// L2 MongoDB - create basic routes for students
+app.use(studentsRoutes);// підключаємо групу маршрутів студента
+
+// L4 Auth - create basic routes for authentication
+app.use(authRoutes);
 
 //BASE SETTINGS
 
