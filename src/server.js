@@ -13,6 +13,8 @@ import notesRoutes from './routes/notesRoutes.js';
 import studentsRoutes from './routes/studentsRoutes.js';
 //L4 Auth
 import authRoutes from './routes/authRoutes.js';
+import cookieParser from "cookie-parser";
+
 
 //Logger першим → логуються всі вхідні запити.
 // JSON і CORS далі → кожен запит обробляється перед передачею в маршрути.
@@ -23,9 +25,12 @@ import authRoutes from './routes/authRoutes.js';
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+
+
 app.use(logger);// 1. Логер першим — бачить усі запити
 app.use(express.json()); // Middleware для парсингу JSON
 app.use(cors()); // Дозволяє запити з будь-яких джерел
+app.use(cookieParser()); // Middleware для парсингу cookie
 
 // Кореневий маршрут
 app.get('/', (req, res) => {
